@@ -2,7 +2,7 @@
 
 An AI-powered spaced repetition flashcard learning system designed to transform knowledge into long-term memory.
 
-> **⚠️ Note**: This is a Demo version. Core features are available, but some advanced features are still under development.
+> **⚠️ Note**: This is a Demo version is developed using OpenCode and GLM-4.7, serves as a learning resource for the agentic coding development workflow. Core features are available, but some features are still under development.
 
 ## ✨ Features
 
