@@ -1,5 +1,7 @@
 # Lumina Mind - API Configuration Guide
 
+← [返回 README](./README.md)
+
 ## 新功能说明
 
 Settings 页面已更新，现在支持任何 OpenAI 兼容的 API 端点。
