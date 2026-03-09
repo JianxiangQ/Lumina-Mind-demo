@@ -1,0 +1,25 @@
+{
+  "name": "lumina-mind",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "concurrently \"npm run server\" \"npm run web\"",
+    "server": "cd packages/server && npm run dev",
+    "web": "cd packages/web && npm run dev",
+    "electron": "cd packages/electron && npm run dev",
+    "build": "npm run build:core && npm run build:server && npm run build:web && npm run build:electron",
+    "build:core": "cd packages/core && npm run build",
+    "build:server": "cd packages/server && npm run build",
+    "build:web": "cd packages/web && npm run build",
+    "build:electron": "cd packages/electron && npm run build",
+    "package": "cd packages/electron && npm run package",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "concurrently": "^8.2.0",
+    "typescript": "^5.3.0"
+  }
+}
