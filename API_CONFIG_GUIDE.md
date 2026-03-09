@@ -1,97 +1,97 @@
 # Lumina Mind - API Configuration Guide
 
-← [返回 README](./README.md)
+← [Back to README](./README.md)
 
-## 新功能说明
+## New Features
 
-Settings 页面已更新，现在支持任何 OpenAI 兼容的 API 端点。
+The Settings page has been updated to support any OpenAI-compatible API endpoint.
 
-## 配置说明
+## Configuration Guide
 
-### 字段说明
+### Field Descriptions
 
-1. **Base URL**: API 的 Base URL
+1. **Base URL**: API Base URL
    - OpenAI: `https://api.openai.com/v1`
    - OpenRouter: `https://openrouter.ai/api/v1`
-   - Ollama (本地): `http://localhost:11434/v1`
-   - 智谱 AI: `https://open.bigmodel.cn/api/paas/v4`
+   - Ollama (local): `http://localhost:11434/v1`
+   - Zhipu AI: `https://open.bigmodel.cn/api/paas/v4`
 
-2. **API Key**: 您的 API 密钥
-   - 存储在浏览器本地，不会发送到我们的服务器
+2. **API Key**: Your API key
+   - Stored locally in browser, never sent to our servers
 
-3. **Model**: 模型名称
+3. **Model**: Model name
    - OpenAI: `gpt-4o-mini`, `gpt-4`, `gpt-3.5-turbo`
    - Anthropic: `claude-3-haiku-20240307`, `claude-3-sonnet-20240229`
-   - 智谱: `glm-4-flash`, `glm-4`, `glm-3-turbo`
-   - Ollama: `llama2`, `mistral`, `qwen` 等
+   - Zhipu: `glm-4-flash`, `glm-4`, `glm-3-turbo`
+   - Ollama: `llama2`, `mistral`, `qwen`, etc.
 
-## 配置示例
+## Configuration Examples
 
-### 方案 1: 使用智谱 AI（推荐中国用户）
+### Option 1: Use Zhipu AI (Recommended for users in China)
 ```
 Base URL: https://open.bigmodel.cn/api/paas/v4
-API Key: [您的智谱 API Key]
+API Key: [Your Zhipu API Key]
 Model: glm-4-flash
 ```
 
-### 方案 2: 使用 OpenRouter（全球可用）
+### Option 2: Use OpenRouter (Global availability)
 ```
 Base URL: https://openrouter.ai/api/v1
-API Key: [您的 OpenRouter API Key]
-Model: openai/gpt-4o-mini 或 anthropic/claude-3-haiku
+API Key: [Your OpenRouter API Key]
+Model: openai/gpt-4o-mini or anthropic/claude-3-haiku
 ```
 
-### 方案 3: 使用 Ollama（本地运行，无需网络）
-1. 安装 Ollama: https://ollama.com
-2. 启动 Ollama 服务: `ollama serve`
-3. 拉取模型: `ollama pull llama2` 或 `ollama pull qwen`
-4. 配置:
+### Option 3: Use Ollama (Local, no network required)
+1. Install Ollama: https://ollama.com
+2. Start Ollama service: `ollama serve`
+3. Pull a model: `ollama pull llama2` or `ollama pull qwen`
+4. Configure:
 ```
 Base URL: http://localhost:11434/v1
-API Key: (可留空，Ollama 不需要)
-Model: llama2 或 qwen
+API Key: (leave empty, Ollama doesn't require a key)
+Model: llama2 or qwen
 ```
 
-### 方案 4: 使用 OpenAI（需要 VPN 或海外网络）
+### Option 4: Use OpenAI (Requires VPN or overseas network)
 ```
 Base URL: https://api.openai.com/v1
-API Key: [您的 OpenAI API Key]
+API Key: [Your OpenAI API Key]
 Model: gpt-4o-mini
 ```
 
-## 测试步骤
+## Testing Steps
 
-1. 访问 http://localhost:3000/settings
-2. 填写 Base URL、API Key 和 Model
-3. 点击 "Save Settings"
-4. 访问 http://localhost:3000/generate
-5. 粘贴一段学习材料（如："光合作用是将光能转化为化学能的过程..."）
-6. 选择要生成的卡片数量
-7. 点击 "Generate Flashcards"
-8. 如果成功，会显示 "Successfully generated X flashcards!"
-9. 访问 http://localhost:3000/cards 查看生成的卡片
+1. Visit http://localhost:3000/settings
+2. Fill in Base URL, API Key, and Model
+3. Click "Save Settings"
+4. Visit http://localhost:3000/generate
+5. Paste study material (e.g., "Photosynthesis is the process of converting light energy into chemical energy...")
+6. Select the number of cards to generate
+7. Click "Generate Flashcards"
+8. If successful, you'll see "Successfully generated X flashcards!"
+9. Visit http://localhost:3000/cards to view generated cards
 
-## 常见问题
+## Common Issues
 
-### Q: 显示 "Failed to connect to API endpoint"
-A: 检查以下几点：
-- Base URL 是否正确（注意要包含 `/v1` 或 `/v4` 等版本号）
-- API Key 是否有效
-- 网络是否能访问该端点（国内访问 OpenAI 需要 VPN）
-- 如果使用 Ollama，确保服务已启动
+### Q: Shows "Failed to connect to API endpoint"
+A: Check the following:
+- Is the Base URL correct (note to include `/v1` or `/v4` version number)?
+- Is the API Key valid?
+- Can you access the endpoint from your network (OpenAI requires VPN in China)?
+- If using Ollama, make sure the service is running
 
-### Q: 显示 "API error (401): Unauthorized"
-A: API Key 无效或已过期，请检查并重新输入
+### Q: Shows "API error (401): Unauthorized"
+A: The API Key is invalid or expired. Please check and re-enter.
 
-### Q: 显示 "Failed to parse AI response"
-A: 模型返回了非 JSON 格式的响应，尝试换其他模型
+### Q: Shows "Failed to parse AI response"
+A: The model returned non-JSON format. Try a different model.
 
-### Q: 生成速度很慢
-A: 取决于您使用的模型和服务器位置，本地 Ollama 模型通常最快
+### Q: Generation is very slow
+A: Depends on the model and server location. Local Ollama models are typically fastest.
 
-## 注意事项
+## Important Notes
 
-- 所有 API 密钥仅存储在浏览器本地，不会上传到任何服务器
-- 数据通过您的网络直接发送到 AI 提供商
-- 建议在国内使用智谱 AI 或 OpenRouter
-- 本地 Ollama 不需要网络连接，完全免费
+- All API keys are stored locally in the browser and never uploaded to any server
+- Data is sent directly to your configured AI provider via your network
+- We recommend using Zhipu AI or OpenRouter for users in China
+- Local Ollama requires no network connection and is completely free

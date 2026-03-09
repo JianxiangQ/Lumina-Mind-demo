@@ -1,172 +1,171 @@
 # Lumina Mind 🧠
 
-一个基于 AI 的间隔重复闪卡学习系统，帮助你将知识转化为长期记忆。
+An AI-powered spaced repetition flashcard learning system designed to transform knowledge into long-term memory.
 
-> **⚠️ 注意**: 当前版本为 Demo，核心功能可用，部分高级功能仍在开发中。
+> **⚠️ Note**: This is a Demo version. Core features are available, but some advanced features are still under development.
 
-## ✨ 功能特点
+## ✨ Features
 
-### 已实现
-- **📝 闪卡管理**: 创建、查看和删除学习卡片
-- **🤖 AI 自动生成**: 粘贴文本，一键生成问答闪卡
-- **🔄 间隔重复**: 基于 SM-2 算法的智能复习调度
-- **🔐 BYOK 模式**: 自带 API Key，支持 OpenAI、智谱、OpenRouter、Ollama 等
-- **💾 本地优先**: 所有数据保存在本地 SQLite 数据库
-- **📦 数据备份**: JSON 格式导出/导入
+### Implemented
+- **📝 Card Management**: Create, view, and delete flashcards
+- **🤖 AI Generation**: Paste text to generate Q&A flashcards automatically
+- **🔄 Spaced Repetition**: Smart review scheduling based on SM-2 algorithm
+- **🔐 BYOK Mode**: Bring your own API key, supports OpenAI, Zhipu, OpenRouter, Ollama, and more
+- **💾 Local-First**: All data stored locally in SQLite database
+- **📦 Data Backup**: Export/Import data in JSON format
 
-### 计划中
-- 闪卡编辑功能
-- CSV 格式备份
-- 标签过滤和搜索
-- 完整的桌面应用体验（Electron）
-- 递归学习（AI 深度解释）
+### Planned
+- Card editing functionality
+- CSV format support
+- Tag filtering and search
+- Complete desktop experience (Electron)
 
-## 🚀 快速开始
+## 🚀 Quick Start
 
-### 环境要求
+### Requirements
 - [Node.js](https://nodejs.org/) >= 18.0
 - [npm](https://www.npmjs.com/) >= 9.0
 
-### 安装步骤
+### Installation
 
 ```bash
-# 1. 克隆仓库
+# 1. Clone the repository
 git clone https://github.com/yourusername/lumina-mind.git
 cd lumina-mind
 
-# 2. 安装依赖
+# 2. Install dependencies
 npm install
 
-# 3. 启动开发服务器
+# 3. Start development server
 npm run dev
 ```
 
-启动后访问 http://localhost:3000
+Access http://localhost:3000 after starting
 
-## 🔧 配置 AI
+## 🔧 Configure AI
 
-首次使用前需要配置 LLM API：
+Before first use, you need to configure your LLM API:
 
-1. 打开应用，点击"Settings"
-2. 填写 API 配置：
-   - **Base URL**: API 端点地址
-   - **API Key**: 你的 API 密钥
-   - **Model**: 模型名称
+1. Open the app and click "Settings"
+2. Fill in API configuration:
+   - **Base URL**: API endpoint address
+   - **API Key**: Your API key
+   - **Model**: Model name
 
-**推荐配置（中国用户）**:
+**Recommended Configuration (for users in China)**:
 ```
 Base URL: https://open.bigmodel.cn/api/paas/v4
 Model: glm-4-flash
 ```
 
-更多配置选项和详细说明，请查看 [API 配置指南](./API_CONFIG_GUIDE.md)。
+For more configuration options and detailed instructions, see [API Configuration Guide](./API_CONFIG_GUIDE.md).
 
-## 📖 使用指南
+## 📖 Usage Guide
 
-### 创建闪卡
-1. 进入 **Cards** 页面
-2. 点击 "New Card" 按钮
-3. 填写问题和答案
-4. 添加标签（可选），用逗号分隔
-5. 选择难度级别
-6. 点击 "Create Card"
+### Create Flashcards
+1. Go to **Cards** page
+2. Click "New Card" button
+3. Fill in question and answer
+4. Add tags (optional), separated by commas
+5. Select difficulty level
+6. Click "Create Card"
 
-### AI 生成闪卡
-1. 进入 **Generate** 页面
-2. 粘贴学习材料（如：课堂笔记、文章段落）
-3. 选择生成数量（1-20张）
-4. 点击 "Generate Flashcards"
-5. 生成的卡片会自动保存到卡片库
+### AI Generate Flashcards
+1. Go to **Generate** page
+2. Paste study material (e.g., lecture notes, article excerpts)
+3. Select number of cards to generate (1-20)
+4. Click "Generate Flashcards"
+5. Generated cards will be automatically saved to your card library
 
-**提示**: 粘贴的文本越长，生成的卡片质量越高。建议每次生成 5-10 张。
+**Tip**: Longer text produces better quality cards. We recommend generating 5-10 cards at a time.
 
-### 复习闪卡
-1. 进入 **Review** 页面
-2. 系统会显示今天需要复习的卡片
-3. 查看问题，思考答案
-4. 点击 "Show Answer" 显示答案
-5. 根据记忆程度选择评分：
-   - **Again**: 完全忘记 - 重置进度
-   - **Hard**: 勉强想起 - 小幅增加间隔
-   - **Good**: 正常想起 - 标准间隔
-   - **Easy**: 轻松想起 - 大幅增加间隔
+### Review Flashcards
+1. Go to **Review** page
+2. System will show cards due for review today
+3. View the question and think about the answer
+4. Click "Show Answer" to reveal the answer
+5. Select a rating based on your recall:
+   - **Again**: Completely forgot - reset progress
+   - **Hard**: Remembered with difficulty - slightly increase interval
+   - **Good**: Remembered correctly - standard interval
+   - **Easy**: Remembered instantly - significantly increase interval
 
-### 数据备份
-1. 进入 **Backup** 页面
-2. 点击 "Export All Cards" 下载 JSON 备份文件
-3. 需要恢复时，选择备份文件并点击导入
+### Data Backup
+1. Go to **Backup** page
+2. Click "Export All Cards" to download JSON backup file
+3. To restore, select the backup file and click Import
 
-**建议**: 定期备份数据，避免意外丢失。
+**Recommendation**: Backup data regularly to prevent accidental loss.
 
-## 🏗️ 技术架构
+## 🏗️ Technical Architecture
 
-Lumina Mind 采用 Monorepo 架构：
+Lumina Mind uses a Monorepo architecture:
 
 ```
 packages/
-├── core/       # 业务逻辑（SM-2 算法、AI 生成）
-├── server/     # Express.js 后端 API
-├── web/        # Next.js 前端界面
-└── electron/   # 桌面端支持（实验性）
+├── core/       # Business logic (SM-2 algorithm, AI generation)
+├── server/     # Express.js backend API
+├── web/        # Next.js frontend interface
+└── electron/   # Desktop support (experimental)
 ```
 
-详细架构说明、数据流设计和路线图，请查看 [架构文档](./ARCHITECTURE.md)。
+For detailed architecture, data flow design, and roadmap, see [Architecture Documentation](./ARCHITECTURE.md).
 
-## 🗺️ 路线图
+## 🗺️ Roadmap
 
-### 近期计划
-- [ ] 闪卡编辑功能
-- [ ] 卡片归档（掌握后自动归档）
-- [ ] CSV 导入/导出
-- [ ] 标签过滤和搜索
+### Near-term
+- [ ] Card editing functionality
+- [ ] Card archiving (auto-archive when mastered)
+- [ ] CSV import/export
+- [ ] Tag filtering and search
 
-### 中期目标
-- [ ] 完整的 Electron 桌面体验
-- [ ] API 密钥安全存储
-- [ ] PDF 文件导入
-- [ ] 离线模式
+### Mid-term
+- [ ] Complete Electron desktop experience
+- [ ] Secure API key storage
+- [ ] PDF file import
+- [ ] Offline mode
 
-### 远景规划
-- [ ] 递归学习（AI 深度对话）
-- [ ] 学习统计和分析
-- [ ] 移动端支持
-- [ ] 云同步（可选）
+### Long-term
+- [ ] Recursive learning (AI deep conversations)
+- [ ] Learning statistics and analytics
+- [ ] Mobile app support
+- [ ] Cloud sync (optional)
 
-## 🛠️ 开发
+## 🛠️ Development
 
 ```bash
-# 启动开发模式（同时运行 server + web）
+# Start development mode (runs server + web)
 npm run dev
 
-# 构建生产版本
+# Build production version
 npm run build
 
-# 类型检查
+# Type checking
 npm run typecheck
 ```
 
-开发模式会同时启动：
+Development mode runs both:
 - Express Server: http://localhost:3001
 - Next.js App: http://localhost:3000
 
-## 📝 数据存储
+## 📝 Data Storage
 
-所有数据保存在本地：
-- **数据库**: `~/.lumina-mind/flashcards.db` (SQLite)
-- **API 设置**: 浏览器 LocalStorage
-- **备份文件**: 用户指定的下载位置
+All data is stored locally:
+- **Database**: `~/.lumina-mind/flashcards.db` (SQLite)
+- **API Settings**: Browser LocalStorage
+- **Backup Files**: User-specified download location
 
-**隐私说明**: 你的数据完全由你控制，不会上传到任何服务器。AI 生成时，文本只发送给你配置的 API 提供商。
+**Privacy Note**: Your data is completely under your control and never uploaded to any server. When generating with AI, your text is only sent to the API provider you configure.
 
-## 🤝 贡献
+## 🤝 Contributing
 
-欢迎提交 Issue 和 PR！
+Issues and PRs are welcome!
 
-如果你发现 bug 或有新功能建议，请先查看 [Issues](https://github.com/yourusername/lumina-mind/issues) 是否已有相关讨论。
+If you find a bug or have a feature suggestion, please first check if there's an existing discussion in [Issues](https://github.com/yourusername/lumina-mind/issues).
 
-## 📄 许可证
+## 📄 License
 
-MIT License - 详见 [LICENSE](./LICENSE) 文件
+MIT License - see [LICENSE](./LICENSE) file
 
 ---
 
